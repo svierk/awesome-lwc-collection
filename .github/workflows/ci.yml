@@ -70,6 +70,13 @@ jobs:
     name: Org Validation
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    # Every run deploys to and tests in the same org, and Salesforce refuses a
+    # test run while another one is queued there. Runs of this job wait for each
+    # other instead of overlapping; none is cancelled, so a merge to main is
+    # always validated.
+    concurrency:
+      group: salesforce-org
+      cancel-in-progress: false
     # Read the repository, plus write the Code Analyzer results back as a SARIF
     # report (required by the Upload SARIF step).
     permissions:
