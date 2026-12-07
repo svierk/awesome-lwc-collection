@@ -57,7 +57,7 @@ jobs:
           eslint-command: npm run lint:sonar # writes the report the job summary reads the error/warning counts from
 
       - name: Run Tests
-        uses: svierk/sfdx-run-tests@v1.5.0
+        uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: false
           lwc: true
@@ -154,7 +154,7 @@ jobs:
           test-level: ${{ github.event_name == 'pull_request' && 'RunLocalTests' || '' }}
 
       - name: Run Tests
-        uses: svierk/sfdx-run-tests@v1.5.0
+        uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: true
           lwc: true
