@@ -144,6 +144,15 @@ jobs:
           jwt-secret-key: ${{ secrets.SFDX_JWT_SECRET_KEY }}
           username: ${{ vars.SFDX_USERNAME }}
 
+      # The org is shared with other repositories and holds their test classes as
+      # well. Only this project's test classes run, found by their names: *Test.cls
+      # and Test*.cls. A project without any runs all local tests.
+      - name: Find Apex Test Classes
+        id: apex-tests
+        run: |
+          classes=$(find force-app \( -name '*Test.cls' -o -name 'Test*.cls' \) -exec basename {} .cls \; | sort -u | paste -sd, -)
+          echo "classes=$classes" >> "$GITHUB_OUTPUT"
+
       # A check-only deployment doesn't save anything to the org. Its Apex tests
       # run against the code of the pull request. The Run Tests step below only
       # sees what's in the org, which on a pull request is the state of main.
@@ -152,11 +161,13 @@ jobs:
         with:
           dry-run: ${{ github.event_name == 'pull_request' }}
           test-level: ${{ github.event_name == 'pull_request' && 'RunLocalTests' || '' }}
+          tests: ${{ github.event_name == 'pull_request' && steps.apex-tests.outputs.classes || '' }}
 
       - name: Run Tests
         uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: true
+          apex-class-names: ${{ steps.apex-tests.outputs.classes }}
           lwc: true
           flow: false # enable once Flow tests exist in the project
 
