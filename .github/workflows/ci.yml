@@ -133,7 +133,7 @@ jobs:
       # Code Analyzer wrote its report.
       - name: Upload SARIF
         if: ${{ !cancelled() && hashFiles('results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.6
         with:
           sarif_file: results.sarif
 
