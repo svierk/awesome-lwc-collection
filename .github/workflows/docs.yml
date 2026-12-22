@@ -13,6 +13,8 @@ on:
       - 'docs/**'
       - 'scripts/docs/**'
       - '.github/workflows/docs.yml'
+      - 'package.json'
+      - 'package-lock.json'
   workflow_dispatch:
 
 # No permissions by default; each job below grants only what it needs.

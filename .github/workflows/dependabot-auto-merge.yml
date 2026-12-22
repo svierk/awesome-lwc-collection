@@ -15,16 +15,17 @@ jobs:
   auto-merge:
     name: Auto-Merge
     runs-on: ubuntu-latest
-    # Act only on pull requests actually authored by Dependabot in this
-    # repository - not on branches pushed by anyone else, and not in forks.
+    # Act only on pull requests opened by Dependabot in this repository - not
+    # on pull requests anyone else opened, and not in forks.
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'svierk/awesome-lwc-collection'
     permissions:
       contents: write # to enable auto-merge on the pull request
       pull-requests: write # to approve the pull request
     steps:
-      # Verifies that the commits of this pull request really come from
-      # Dependabot (signature and author are checked) before anything is
-      # approved, and exposes the update metadata in the job log.
+      # Reads the update metadata from Dependabot's commit, after checking its
+      # signature and author, and exposes it in the job log. Commits pushed on
+      # top by anyone else are not checked: a Dependabot pull request fixed by
+      # hand is approved again and merges itself once its checks are green.
       - name: Fetch Dependabot Metadata
         id: metadata
         uses: dependabot/fetch-metadata@v3.1.0
