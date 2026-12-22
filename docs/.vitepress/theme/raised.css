@@ -1,0 +1,249 @@
+/**
+ * Raised surfaces: one look for everything that sits on the page - feature
+ * cards, tables, code blocks, callouts, screenshots and pager links.
+ *
+ * A surface is a soft vertical gradient with a colored hairline border and a
+ * thin light edge along its top, so it reads as lit from above. Links lift and
+ * glow on hover. The colors are the --raised-* tokens in custom.css; this file
+ * only applies them. The same file is used by the sister projects.
+ */
+
+/* --- Landing page --- */
+
+/* Two faint lights behind the page, in the brand colors. Fixed to the window
+ * and behind everything, and fading out along a curve, so they never end in a
+ * visible edge. */
+.VPHome::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      760px 560px at 88% 4%,
+      var(--raised-light-1),
+      color-mix(in srgb, var(--raised-light-1) 55%, transparent) 30%,
+      color-mix(in srgb, var(--raised-light-1) 16%, transparent) 62%,
+      transparent
+    ),
+    radial-gradient(
+      680px 540px at -4% 62%,
+      var(--raised-light-2),
+      color-mix(in srgb, var(--raised-light-2) 55%, transparent) 30%,
+      color-mix(in srgb, var(--raised-light-2) 16%, transparent) 62%,
+      transparent
+    );
+}
+
+.VPHome .VPFeatures .VPFeature {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--raised-border);
+  border-radius: 14px;
+  background: var(--raised-bg);
+  box-shadow: var(--raised-edge), var(--raised-shadow);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+
+.VPHome .VPFeatures .VPFeature.link:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--raised-border));
+  box-shadow: var(--raised-edge), var(--raised-glow);
+  transform: translateY(-3px);
+}
+
+/* A bar in the brand gradient that draws itself along the top edge. */
+.VPHome .VPFeatures .VPFeature.link::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--raised-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.VPHome .VPFeatures .VPFeature.link:hover::before,
+.VPHome .VPFeatures .VPFeature.link:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Emoji icons sit in a small tile of their own. */
+.VPHome .VPFeatures .VPFeature .icon {
+  border: 1px solid var(--raised-border);
+  border-radius: 12px;
+  background: var(--vp-c-brand-soft);
+  box-shadow: var(--raised-edge);
+}
+
+.VPHero .actions .VPButton.brand {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 20px var(--raised-light-1);
+}
+
+.VPHero .actions .VPButton.alt {
+  border-color: var(--raised-border);
+  background: var(--raised-bg);
+  box-shadow: var(--raised-edge);
+}
+
+.VPHero .actions .VPButton.alt:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--raised-border));
+}
+
+/* The page closes on a horizon: the rim of a planet with light rising behind
+ * it, and the footer text on its surface. */
+.Layout .VPFooter {
+  overflow: hidden;
+  border-top: 0;
+  padding-top: 148px;
+  background: transparent;
+}
+
+.Layout .VPFooter::before,
+.Layout .VPFooter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+
+.Layout .VPFooter::before {
+  top: 0;
+  width: min(1120px, 180vw);
+  height: 176px;
+  background: radial-gradient(
+    closest-side,
+    var(--raised-light-1),
+    color-mix(in srgb, var(--raised-light-1) 55%, transparent) 30%,
+    color-mix(in srgb, var(--raised-light-1) 16%, transparent) 62%,
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.Layout .VPFooter::after {
+  top: 88px;
+  width: max(150vw, 1280px);
+  height: 640px;
+  border-top: 1.5px solid var(--raised-rim);
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--raised-planet), var(--vp-c-bg) 128px);
+  box-shadow:
+    0 -4px 28px var(--raised-light-1),
+    inset 0 10px 34px var(--raised-light-1);
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 14%, #000 42%, #000 58%, transparent 86%);
+  mask-image: linear-gradient(90deg, transparent 14%, #000 42%, #000 58%, transparent 86%);
+}
+
+.Layout .VPFooter .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Documentation pages --- */
+
+/* On phones code runs edge to edge, so it only gets a frame above that. */
+@media (min-width: 640px) {
+  .vp-doc div[class*='language-'] {
+    border: 1px solid var(--raised-border);
+    border-radius: 12px;
+    box-shadow: var(--raised-edge), var(--raised-shadow);
+  }
+}
+
+.vp-doc .custom-block {
+  border-radius: 12px;
+  box-shadow: var(--raised-edge);
+}
+
+.vp-doc .custom-block.tip {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 32%, transparent);
+}
+
+.vp-doc .custom-block.warning {
+  border-color: color-mix(in srgb, var(--vp-c-warning-1) 32%, transparent);
+}
+
+.vp-doc .custom-block.danger {
+  border-color: color-mix(in srgb, var(--vp-c-danger-1) 32%, transparent);
+}
+
+/* Tables: one rounded frame with hairlines between the rows, not a grid. */
+.vp-doc .table-scroll {
+  border: 1px solid var(--raised-border);
+  border-radius: 12px;
+  background: var(--raised-bg);
+  box-shadow: var(--raised-edge), var(--raised-shadow);
+}
+
+.vp-doc .table-scroll:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.vp-doc .table-scroll tr {
+  border-top: 0;
+  background: transparent;
+}
+
+.vp-doc .table-scroll th,
+.vp-doc .table-scroll td {
+  border: 0;
+}
+
+.vp-doc .table-scroll th {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .table-scroll tbody tr + tr > td {
+  border-top: 1px solid var(--raised-border);
+}
+
+.vp-doc .table-scroll tbody tr:hover {
+  background: var(--raised-hover);
+}
+
+.vp-doc img.image-zoomable {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--raised-border),
+    var(--raised-shadow);
+}
+
+.VPDocFooter .pager-link {
+  border-color: var(--raised-border);
+  border-radius: 12px;
+  background: var(--raised-bg);
+  box-shadow: var(--raised-edge), var(--raised-shadow);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--raised-border));
+  box-shadow: var(--raised-edge), var(--raised-glow);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHome .VPFeatures .VPFeature,
+  .VPHome .VPFeatures .VPFeature.link::before,
+  .VPDocFooter .pager-link {
+    transition: none;
+  }
+
+  .VPHome .VPFeatures .VPFeature.link:hover,
+  .VPDocFooter .pager-link:hover {
+    transform: none;
+  }
+}

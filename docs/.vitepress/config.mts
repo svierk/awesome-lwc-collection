@@ -33,6 +33,16 @@ export default defineConfig({
     // under a base path - buildEnd below makes them absolute instead.
     plugins: [llmstxt()]
   },
+  markdown: {
+    config: (md) => {
+      // custom.css stretches tables to the content width (display: table), which
+      // drops the default theme's horizontal scrolling. Give every table its own
+      // scroll container, so a wide one does not widen the page on a phone;
+      // tabindex keeps it keyboard-scrollable.
+      md.renderer.rules.table_open = () => '<div class="table-scroll" tabindex="0"><table>\n';
+      md.renderer.rules.table_close = () => '</table>\n</div>\n';
+    }
+  },
   // The Markdown copies are read on their own, so their relative and
   // root-relative links would resolve against nothing - see
   // scripts/docs/llms-links.mjs. llms.txt itself only links pages, by path.

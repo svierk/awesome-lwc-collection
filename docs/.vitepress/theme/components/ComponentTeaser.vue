@@ -90,7 +90,10 @@ video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--raised-border),
+    var(--raised-shadow);
 }
 
 button {
