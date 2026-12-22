@@ -56,17 +56,5 @@ module.exports = defineConfig([
     },
     plugins: { eslintJs },
     extends: ['eslintJs/recommended']
-  },
-
-  // UTAM tests configuration
-  {
-    files: ['force-app/test/utam/**/*.js'],
-    languageOptions: {
-      sourceType: 'module',
-      ecmaVersion: 'latest',
-      globals: { ...globals.node, ...globals.es2021, ...globals.jasmine, utam: 'readonly', browser: 'readonly' }
-    },
-    plugins: { eslintJs },
-    extends: ['eslintJs/recommended']
   }
 ]);
