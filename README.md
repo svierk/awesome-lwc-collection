@@ -172,7 +172,7 @@ To use this library and try out the components in one of your orgs or locally, t
 
 ### Install all dependencies
 
-To get everything up and runnning, you need to open the repository with VS Code, install all the recommended extensions and run the following command to install all required dependencies:
+To get everything up and running, you need to open the repository with VS Code, install all the recommended extensions and run the following command to install all required dependencies:
 
 ```
 npm install
@@ -210,7 +210,7 @@ npm run server:lwc
 
 ### Git hooks
 
-The project includes client-side pre-commit git hooks using [husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/okonet/lint-staged). After installing all project dependencies, Prettier, Linter and unit tests are automatically executed before each commit.
+The project includes client-side pre-commit git hooks using [husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/lint-staged/lint-staged). After installing all project dependencies, Prettier, ESLint and the unit tests of the changed components run automatically before each commit.
 
 ### Prettier for code formatting
 
