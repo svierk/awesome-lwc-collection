@@ -6,7 +6,7 @@ Component to forward to a record page from flow.
 
 **Available in:** Flow Screen
 
-<img src="../../../../../images/openRecordPageFlowAction/screenshot.png" alt="Open Record Page Flow Action" width="800"/>
+<img src="../../../../../images/openRecordPageFlowAction/screenshot.webp" alt="Open Record Page Flow Action" width="800"/>
 
 ## Read on Medium
 

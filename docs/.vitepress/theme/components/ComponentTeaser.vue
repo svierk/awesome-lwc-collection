@@ -58,7 +58,7 @@ onBeforeUnmount(() => {
   <div class="component-teaser" :style="width ? { maxWidth: `${width}px` } : undefined">
     <video
       ref="video"
-      :poster="url('poster.png')"
+      :poster="url('poster.webp')"
       :aria-label="alt"
       muted
       loop

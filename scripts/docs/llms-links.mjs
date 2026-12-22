@@ -52,7 +52,7 @@ export function absolutizeLinks(markdown, pagePath, urls) {
       i % 2
         ? part
         : part
-            .replace(/<ComponentTeaser name="([^"]+)" alt="([^"]*)"[^>]*\/>/g, '![$2](/images/$1/poster.png)')
+            .replace(/<ComponentTeaser name="([^"]+)" alt="([^"]*)"[^>]*\/>/g, '![$2](/images/$1/poster.webp)')
             .replace(/\]\(([^)\s]+)/g, (m, target) => `](${resolveLink(target, pagePath, urls)}`)
             .replace(/(!\[[^\]]*\]\([^)\s]+\))\{width=\d+\}/g, '$1')
     )
