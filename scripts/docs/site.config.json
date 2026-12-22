@@ -3,7 +3,7 @@
     "name": "Awesome LWC Collection",
     "text": "Ready-to-use Lightning Web Components",
     "tagline": "A curated, battle-tested set of Lightning Web Components to drop into your SFDX project - each with unit tests, accessibility checks and docs.",
-    "image": "/images/awesome-lwc-collection-hero.png",
+    "image": "/images/awesome-lwc-collection-hero.webp",
     "actions": [
       { "theme": "brand", "text": "Browse components", "link": "/components/customDatatable" },
       { "theme": "alt", "text": "View on GitHub", "link": "https://github.com/svierk/awesome-lwc-collection" }
