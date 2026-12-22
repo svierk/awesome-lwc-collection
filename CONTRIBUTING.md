@@ -62,7 +62,7 @@ You don't need to build or commit the docs site - it is generated from the READM
 
 ## Quality checks
 
-Client-side git hooks ([husky](https://github.com/typicode/husky) + [lint-staged](https://github.com/okonet/lint-staged)) run Prettier, ESLint and the affected unit tests before each commit. You can also run them manually:
+Client-side git hooks ([husky](https://github.com/typicode/husky) + [lint-staged](https://github.com/lint-staged/lint-staged)) run Prettier, ESLint and the affected unit tests before each commit. You can also run them manually:
 
 ```
 npm run prettier      # format and check all files
