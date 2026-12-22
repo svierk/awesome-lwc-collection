@@ -17,6 +17,22 @@
   --vp-c-brand-2: #58a6ff;
   --vp-c-brand-3: #1f6feb;
   --vp-c-brand-soft: rgba(56, 139, 253, 0.16);
+
+  /* A night blue instead of the neutral default grays. */
+  --vp-c-bg: #0b0f17;
+  --vp-c-bg-alt: #070a11;
+  --vp-c-bg-elv: #131a27;
+  --vp-c-bg-soft: #141c2b;
+}
+
+/* Hero name: from the brand blue to the cyan of the hero artwork's glow. */
+:root {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0969dd 30%, #0ea5d8);
+}
+
+.dark {
+  --vp-home-hero-name-background: linear-gradient(120deg, #4493f8 30%, #38d0f5);
 }
 
 /**
@@ -137,4 +153,47 @@
 
 html.image-zoom-open {
   overflow: hidden;
+}
+
+/**
+ * Tables fill the content width. Wider ones scroll inside .table-scroll (added
+ * by the markdown hook in config.mts) instead of widening the page.
+ */
+.vp-doc .table-scroll {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+/* The raised surfaces that raised.css puts on cards, tables and code blocks. */
+:root {
+  --raised-bg: linear-gradient(180deg, #ffffff, #f4f8fd);
+  --raised-border: #d9e4f2;
+  --raised-edge: inset 0 1px 0 #fff;
+  --raised-shadow: 0 1px 2px rgba(20, 50, 90, 0.05), 0 8px 24px rgba(20, 50, 90, 0.05);
+  --raised-glow: 0 10px 32px rgba(9, 105, 221, 0.18);
+  --raised-hover: rgba(9, 105, 221, 0.05);
+  --raised-accent: linear-gradient(90deg, #0969dd, #17c0eb);
+  --raised-rim: #0969dd;
+  --raised-planet: #d6e6fa;
+  --raised-light-1: rgba(9, 105, 221, 0.16);
+  --raised-light-2: rgba(23, 192, 235, 0.12);
+}
+
+.dark {
+  --raised-bg: linear-gradient(180deg, rgba(26, 41, 68, 0.88), rgba(16, 24, 39, 0.94));
+  --raised-border: #22314a;
+  --raised-edge: inset 0 1px 0 rgba(160, 205, 255, 0.1);
+  --raised-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --raised-glow: 0 8px 32px rgba(56, 139, 253, 0.24);
+  --raised-hover: rgba(68, 147, 248, 0.08);
+  --raised-rim: #bfe0ff;
+  --raised-planet: #173058;
+  --raised-light-1: rgba(56, 139, 253, 0.2);
+  --raised-light-2: rgba(23, 192, 235, 0.1);
 }

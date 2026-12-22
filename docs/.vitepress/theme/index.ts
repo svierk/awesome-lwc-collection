@@ -3,6 +3,7 @@ import { h } from 'vue';
 import ComponentTeaser from './components/ComponentTeaser.vue';
 import ImageZoom from './components/ImageZoom.vue';
 import './custom.css';
+import './raised.css';
 
 export default {
   extends: DefaultTheme,
