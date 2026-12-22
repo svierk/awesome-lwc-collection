@@ -5,7 +5,7 @@
 [![codecov](https://codecov.io/gh/svierk/awesome-lwc-collection/branch/main/graph/badge.svg?token=UFE3TWMECQ)](https://codecov.io/gh/svierk/awesome-lwc-collection)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsvierk%2Fawesome-lwc-collection.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsvierk%2Fawesome-lwc-collection?ref=badge_shield)
 
-<img src="./images/awesome-lwc-collection-banner.png" alt="awesome-lwc-collection" width="900"/>
+<img src="./images/awesome-lwc-collection-banner.webp" alt="awesome-lwc-collection" width="900"/>
 
 ## About the project
 

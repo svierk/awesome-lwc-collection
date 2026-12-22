@@ -59,7 +59,7 @@ test('absolutizeLinks replaces a teaser with its poster image', () => {
     '<ComponentTeaser name="customCarousel" alt="Custom Carousel" width="590"/>\n\n```md\n<ComponentTeaser name="x" alt="y"/>\n```\n';
   assert.equal(
     absolutizeLinks(markdown, 'components/customCarousel.md', urls),
-    `![Custom Carousel](${site('images/customCarousel/poster.png')})\n\n\`\`\`md\n<ComponentTeaser name="x" alt="y"/>\n\`\`\`\n`
+    `![Custom Carousel](${site('images/customCarousel/poster.webp')})\n\n\`\`\`md\n<ComponentTeaser name="x" alt="y"/>\n\`\`\`\n`
   );
 });
 

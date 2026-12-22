@@ -6,7 +6,7 @@ Configurable map component for displaying locations via Google Maps API using LW
 
 **Available in:** Record Page
 
-<img src="../../../../../images/graphqlMapView/screenshot.png" alt="GraphQL Map View" width="800"/>
+<img src="../../../../../images/graphqlMapView/screenshot.webp" alt="GraphQL Map View" width="800"/>
 
 ## Read on Medium
 
