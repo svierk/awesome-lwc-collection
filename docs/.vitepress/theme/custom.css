@@ -197,3 +197,15 @@ html.image-zoom-open {
   --raised-light-1: rgba(56, 139, 253, 0.2);
   --raised-light-2: rgba(23, 192, 235, 0.1);
 }
+
+/* The living background (background-scene.ts), as "r, g, b".
+ * Brand blue and the cyan of the glow. */
+:root {
+  --scene-a: 9, 105, 221;
+  --scene-b: 14, 165, 216;
+}
+
+.dark {
+  --scene-a: 68, 147, 248;
+  --scene-b: 56, 208, 245;
+}
